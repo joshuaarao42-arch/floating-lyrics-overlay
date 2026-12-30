@@ -30,7 +30,10 @@ def spawn_lyric_window(root, text, x, y, delay):
         win = tk.Toplevel(root)
         win.overrideredirect(True)
         win.attributes("-topmost", True)
-        win.attributes("-transparentcolor", BG_COLOR)
+        try:
+            win.attributes("-transparentcolor", BG_COLOR)
+        except tk.TclError:
+            pass  # Only Windows supports this; elsewhere the window stays solid.
         win.configure(bg=BG_COLOR)
 
         # Estimate how many lines this text will wrap to at this font/width,
